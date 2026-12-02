@@ -1,8 +1,5 @@
-counts = {}
+from collections import Counter
 
-for line in open(0):
-    num = int(line)
-    counts[num] = counts.get(num, 0) + 1
-
-by_frequency = sorted(counts, key=counts.get)
-print(by_frequency[0] * by_frequency[1] * by_frequency[2])
+counts = Counter(int(line) for line in open(0))
+array = sorted(counts, key=counts.get)
+print(array[0] * array[1] * array[2])
